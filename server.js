@@ -7,6 +7,8 @@ const hpp = require('hpp');
 const path = require('path');
 const fs = require('fs');
 
+require('dotenv').config({ path: path.join(__dirname, '.env') });
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -159,6 +161,62 @@ app.post('/contact', (req, res) => {
             success: false,
             message: 'Erro ao processar sua mensagem.',
         });
+    }
+});
+
+// ========================================
+// WEATHER API (proxy) - retorna dados de clima para o frontend
+// Suporta Climatempo (token + locale id) ou OpenWeatherMap (apikey)
+// Cache simples em memória por 10 minutos
+// ========================================
+const weatherCache = { data: null, ts: 0 };
+
+app.get('/api/weather', async (req, res) => {
+    try {
+        const now = Date.now();
+        if (weatherCache.data && (now - weatherCache.ts) < 10 * 60 * 1000) {
+            return res.json(weatherCache.data);
+        }
+
+        const climatempoToken = process.env.CLIMATEMPO_TOKEN;
+        const climatempoLocale = process.env.CLIMATEMPO_LOCALE_ID;
+        const openWeatherKey = process.env.OPENWEATHER_API_KEY;
+
+        let result = null;
+
+        if (climatempoToken && climatempoLocale) {
+            // Climatempo API (current weather)
+            const url = `https://apiadvisor.climatempo.com.br/api/v1/weather/locale/${climatempoLocale}/current?token=${climatempoToken}`;
+            const r = await fetch(url);
+            if (!r.ok) throw new Error(`Climatempo error: ${r.status}`);
+            const d = await r.json();
+            result = { provider: 'climatempo', data: d };
+        } else if (openWeatherKey) {
+            // OpenWeatherMap as fallback (city name Bertioga, BR)
+            const q = encodeURIComponent('Bertioga,BR');
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${q}&units=metric&lang=pt_br&appid=${openWeatherKey}`;
+            const r = await fetch(url);
+            if (!r.ok) throw new Error(`OpenWeather error: ${r.status}`);
+            const d = await r.json();
+            result = {
+                provider: 'openweathermap',
+                temp: d.main?.temp,
+                feels_like: d.main?.feels_like,
+                humidity: d.main?.humidity,
+                wind: d.wind,
+                description: d.weather && d.weather[0] ? d.weather[0].description : undefined,
+                icon: d.weather && d.weather[0] ? d.weather[0].icon : undefined,
+            };
+        } else {
+            return res.status(400).json({ success: false, message: 'Nenhuma chave de API configurada. Defina CLIMATEMPO_TOKEN + CLIMATEMPO_LOCALE_ID ou OPENWEATHER_API_KEY.' });
+        }
+
+        weatherCache.data = result;
+        weatherCache.ts = Date.now();
+        res.json(result);
+    } catch (error) {
+        console.error('Erro ao buscar clima:', error);
+        res.status(500).json({ success: false, message: 'Erro ao obter dados de clima.' });
     }
 });
 

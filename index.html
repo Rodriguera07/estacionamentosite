@@ -536,6 +536,11 @@
                         </div>
                     </div>
 
+                    <!-- Weather Widget -->
+                    <div id="weatherWidget" class="weather-widget" aria-live="polite" style="margin-top:16px;">
+                        <div class="weather-loading">Carregando previsão do tempo...</div>
+                    </div>
+
                     <a href="https://www.google.com/maps/place/Erivan+Estacionamento" target="_blank" class="btn btn-white">
                         <i class="fas fa-directions"></i>
                         Ver no Google Maps
@@ -771,6 +776,51 @@
                 weight: 2
             }).addTo(map);
         });
+    </script>
+    <script>
+        // Fetch do endpoint de clima e render no widget
+        async function loadWeather() {
+            const el = document.getElementById('weatherWidget');
+            if (!el) return;
+            try {
+                const resp = await fetch('/api/weather');
+                if (!resp.ok) throw new Error('Erro na fetch');
+                const data = await resp.json();
+                renderWeather(el, data);
+            } catch (e) {
+                el.innerHTML = '<div class="weather-error">Não foi possível carregar a previsão.</div>';
+                console.error('Weather load error', e);
+            }
+        }
+
+        function renderWeather(el, data) {
+            if (!data) { el.innerHTML = ''; return; }
+            let html = '';
+            if (data.provider === 'openweathermap') {
+                const icon = data.icon ? `https://openweathermap.org/img/wn/${data.icon}@2x.png` : '';
+                html = `
+                    <div class="weather-card">
+                        <div class="weather-left">
+                            ${icon ? `<img src="${icon}" alt="icon" style="width:64px;height:64px">` : ''}
+                        </div>
+                        <div class="weather-right">
+                            <div class="weather-temp">${Math.round(data.temp)}°C</div>
+                            <div class="weather-desc">${data.description || ''}</div>
+                            <div class="weather-meta">Umidade: ${data.humidity}% · Vento: ${data.wind?.speed || '-'} m/s</div>
+                        </div>
+                    </div>
+                `;
+            } else if (data.provider === 'climatempo') {
+                // Mostra raw data para Climatempo — adapta conforme resposta real da API
+                html = `<pre style="font-size:12px;white-space:pre-wrap;">${JSON.stringify(data.data, null, 2)}</pre>`;
+            } else {
+                html = `<div class="weather-unknown">Previsão não disponível.</div>`;
+            }
+
+            el.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadWeather);
     </script>
     <!-- Script Principal -->
     <script src="script.js"></script>
