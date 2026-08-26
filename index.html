@@ -188,6 +188,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
 .foot-col a{display:block;padding:.28rem 0;font-size:.93rem;transition:.2s}
 .foot-col a:hover{color:#fff}
 .foot-bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+.foot-credit{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12)}
+.foot-credit span{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:rgba(255,255,255,.45)}
+.foot-credit a{display:flex;transition:.2s}
+.foot-credit a:hover{opacity:.85}
+.foot-credit img{height:26px;width:auto;display:block;background:#fff;border-radius:6px;padding:.3rem .5rem}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
@@ -492,6 +497,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
     <div class="foot-bot">
       <span>© 2025 ERIVAN ESTACIONAMENTO</span>
       <span>BERTIOGA · SP · 08H–18H</span>
+    </div>
+    <div class="foot-credit">
+      <span>Desenvolvido por</span>
+      <a href="https://shielddeveloper.vercel.app/" target="_blank" rel="noopener">
+        <img src="assets/shielddev-logo.svg" alt="Shield Developer" width="120" height="39" loading="lazy">
+      </a>
     </div>
   </div>
 </footer>
