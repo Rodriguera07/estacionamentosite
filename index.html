@@ -60,11 +60,7 @@ header.solid .burger span{background:var(--ink)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
-.slides{position:absolute;inset:0;z-index:0}
-.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
-.slide.on{opacity:1}
-.slide.on.kb{animation:kb 8s ease-out forwards}
-@keyframes kb{from{transform:scale(1.001)}to{transform:scale(1.09)}}
+.hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .scrim{position:absolute;inset:0;z-index:1;background:
   linear-gradient(90deg,rgba(10,26,24,.82) 0%,rgba(10,26,24,.55) 38%,rgba(10,26,24,.12) 70%,transparent 100%),
   linear-gradient(0deg,rgba(10,26,24,.78) 0%,rgba(10,26,24,.15) 32%,transparent 55%)}
@@ -80,10 +76,12 @@ header.solid .burger span{background:var(--ink)}
 .datastrip{display:flex;gap:1.6rem;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .datastrip span{display:flex;align-items:center;gap:.45rem}
 .datastrip .d{width:6px;height:6px;border-radius:50%;background:var(--ochre-2);box-shadow:0 0 0 4px rgba(234,161,0,.2)}
-.thumbs{display:flex;gap:.55rem}
-.thumbs button{width:74px;height:50px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background-size:cover;background-position:center;cursor:pointer;opacity:.55;transition:.3s;filter:saturate(1.05)}
-.thumbs button:hover{opacity:.85}
-.thumbs button.on{opacity:1;border-color:var(--ochre-2);transform:translateY(-3px)}
+.hero-sound{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,26,24,.35);backdrop-filter:blur(6px);color:#fff;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.hero-sound:hover{background:rgba(10,26,24,.55);border-color:rgba(255,255,255,.5)}
+.hero-sound svg{width:18px;height:18px;flex-shrink:0}
+.hero-sound .ic-on{display:none}
+.hero-sound.on .ic-off{display:none}
+.hero-sound.on .ic-on{display:block}
 .scrollcue{position:absolute;left:50%;bottom:1.3rem;transform:translateX(-50%);z-index:3;color:rgba(255,255,255,.6);font-family:var(--mono);font-size:.62rem;letter-spacing:.25em;display:flex;flex-direction:column;align-items:center;gap:.4rem}
 .scrollcue .bar{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.6),transparent);animation:cue 2s ease-in-out infinite}
 @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
@@ -158,6 +156,15 @@ header.solid .burger span{background:var(--ink)}
 .gal-item .cap small{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
 .gal-item .exp{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;opacity:0;transition:.3s;z-index:2}
 .gal-item:hover .exp{opacity:1}
+
+/* aerial video */
+.aerial{background:linear-gradient(180deg,var(--sand-2),#eaf3f4)}
+.aerial-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.aerial-video{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;background:#0d2422}
+.aerial-video video{width:100%;height:100%;object-fit:cover;display:block}
+.aerial-tags{display:flex;flex-direction:column;gap:.6rem;margin-top:1.7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.aerial-tags span{display:flex;align-items:center;gap:.55rem}
+.aerial-tags .d{width:6px;height:6px;border-radius:50%;background:var(--ochre-2);box-shadow:0 0 0 4px rgba(234,161,0,.15);flex:0 0 6px}
 
 /* location */
 .loc{background:var(--sand-2)}
@@ -255,8 +262,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
 @media(max-width:900px){
   .navlinks,.hero-cta .btn-ghost{display:none}
   .burger{display:flex}
-  .about-grid,.loc-grid{grid-template-columns:1fr}
-  .about-photo{order:-1}
+  .about-grid,.loc-grid,.aerial-grid{grid-template-columns:1fr}
+  .about-photo,.aerial-video{order:-1}
   .svc-grid{grid-template-columns:1fr 1fr}
   .price-grid{grid-template-columns:1fr}
   .gal-grid{grid-template-columns:1fr;height:auto}
@@ -278,6 +285,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
       <a href="#servicos">Serviços</a>
       <a href="#precos">Preços</a>
       <a href="#galeria">Galeria</a>
+      <a href="#vista-aerea">Vista aérea</a>
       <a href="#local">Localização</a>
     </div>
     <div style="display:flex;align-items:center;gap:.5rem">
@@ -297,16 +305,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
   <a href="#servicos">Serviços</a>
   <a href="#precos">Preços</a>
   <a href="#galeria">Galeria</a>
+  <a href="#vista-aerea">Vista aérea</a>
   <a href="#local">Localização</a>
 </div>
 
 <!-- HERO -->
 <section class="hero" id="inicio">
-  <div class="slides" id="slides">
-    <div class="slide on kb" style="background-image:var(--img1)"></div>
-    <div class="slide" style="background-image:var(--img3)"></div>
-    <div class="slide" style="background-image:var(--img2)"></div>
-  </div>
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/frentealto.jpeg">
+    <source src="assets/video-drone-praia.mp4" type="video/mp4">
+  </video>
   <div class="scrim"></div>
   <div class="hero-in">
     <div class="hero-eyebrow eyebrow reveal in"><span class="ln"></span> Bertioga · Rio da Praia · desde 2013</div>
@@ -325,11 +332,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
         <span>Horário 08h–18h</span>
         <span>Ao lado do Sesc Bertioga</span>
       </div>
-      <div class="thumbs" id="thumbs">
-        <button class="on" style="background-image:var(--img1)" aria-label="Foto 1"></button>
-        <button style="background-image:var(--img3)" aria-label="Foto 2"></button>
-        <button style="background-image:var(--img2)" aria-label="Foto 3"></button>
-      </div>
+      <button type="button" class="hero-sound" id="heroSound" aria-label="Ativar som do vídeo" aria-pressed="false">
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" stroke-linecap="round"/></svg>
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12" stroke-linecap="round"/></svg>
+        <span>Som</span>
+      </button>
     </div>
   </div>
   <div class="scrollcue"><span>ROLE</span><span class="bar"></span></div>
@@ -436,6 +443,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
       <div class="gal-item reveal" data-img="1" style="background-image:var(--img1)"><span class="exp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V5a2 2 0 012-2h4M21 9V5a2 2 0 00-2-2h-4M3 15v4a2 2 0 002 2h4M21 15v4a2 2 0 01-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="cap"><small>Frente da praia</small>Coqueiros e mar, do outro lado da rua</div></div>
       <div class="gal-item reveal" data-d="1" data-img="3" style="background-image:var(--img3)"><span class="exp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V5a2 2 0 012-2h4M21 9V5a2 2 0 00-2-2h-4M3 15v4a2 2 0 002 2h4M21 15v4a2 2 0 01-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="cap"><small>O pátio</small>Muro pintado à mão e vagas numeradas</div></div>
       <div class="gal-item reveal" data-d="2" data-img="2" style="background-image:var(--img2)"><span class="exp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V5a2 2 0 012-2h4M21 9V5a2 2 0 00-2-2h-4M3 15v4a2 2 0 002 2h4M21 15v4a2 2 0 01-2 2h-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="cap"><small>Entrada</small>Acesso pela Av. Tomé de Souza</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISTA AÉREA -->
+<section class="sec aerial" id="vista-aerea">
+  <div class="wrap aerial-grid">
+    <div class="aerial-video reveal">
+      <video id="aerialVideo" controls muted loop playsinline preload="metadata" poster="assets/frentealto.jpeg">
+        <source src="assets/video-drone-praia.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="aerial-txt reveal" data-d="1">
+      <span class="eyebrow">Imagens aéreas</span>
+      <h2>Veja de cima: é <span class="accent">pé na areia</span> mesmo</h2>
+      <p>Gravamos de drone pra você conferir com os próprios olhos: nosso pátio fica literalmente de frente pro mar, colado na faixa de areia do Rio da Praia. Estacionou, atravessou a rua, chegou na água.</p>
+      <div class="aerial-tags">
+        <span><span class="d"></span> Rio da Praia · Bertioga-SP</span>
+        <span>Da vaga até a areia: poucos passos</span>
+      </div>
     </div>
   </div>
 </section>
@@ -564,20 +591,35 @@ document.getElementById('burger').onclick=()=>mmenu.classList.add('open');
 document.getElementById('mx').onclick=()=>mmenu.classList.remove('open');
 mmenu.querySelectorAll('a').forEach(a=>a.onclick=()=>mmenu.classList.remove('open'));
 
-/* hero slideshow */
+/* hero video */
 (function(){
-  const slides=[...document.querySelectorAll('#slides .slide')];
-  const thumbs=[...document.querySelectorAll('#thumbs button')];
-  let i=0, timer=null;
-  function go(n){
-    i=(n+slides.length)%slides.length;
-    slides.forEach((s,k)=>{ s.classList.toggle('on',k===i); s.classList.remove('kb'); if(k===i&&!reduce) void s.offsetWidth, s.classList.add('kb'); });
-    thumbs.forEach((t,k)=>t.classList.toggle('on',k===i));
-    restart();
+  const v=document.getElementById('heroVideo');
+  const btn=document.getElementById('heroSound');
+  if(!v) return;
+  if(reduce){ v.pause(); v.removeAttribute('autoplay'); }
+  if(btn){
+    btn.onclick=()=>{
+      v.muted=!v.muted;
+      btn.classList.toggle('on',!v.muted);
+      btn.setAttribute('aria-pressed',String(!v.muted));
+    };
   }
-  function restart(){ if(reduce) return; clearInterval(timer); timer=setInterval(()=>go(i+1),6000); }
-  thumbs.forEach((t,k)=>t.onclick=()=>go(k));
-  restart();
+  if(!reduce){
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>{ if(e.isIntersecting) v.play().catch(()=>{}); else v.pause(); });
+    },{threshold:.15});
+    io.observe(v);
+  }
+})();
+
+/* aerial video: pause offscreen */
+(function(){
+  const v=document.getElementById('aerialVideo');
+  if(!v) return;
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(!e.isIntersecting && !v.paused) v.pause(); });
+  },{threshold:0});
+  io.observe(v);
 })();
 
 /* counters */
