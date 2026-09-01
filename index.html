@@ -60,11 +60,14 @@ header.solid .burger span{background:var(--ink)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
-.hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-bg{position:absolute;inset:0;z-index:0;background-image:var(--img1);background-size:cover;background-position:center;animation:heroZoom 24s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .scrim{position:absolute;inset:0;z-index:1;background:
   linear-gradient(90deg,rgba(10,26,24,.82) 0%,rgba(10,26,24,.55) 38%,rgba(10,26,24,.12) 70%,transparent 100%),
   linear-gradient(0deg,rgba(10,26,24,.78) 0%,rgba(10,26,24,.15) 32%,transparent 55%)}
 .hero-in{position:relative;z-index:2;width:min(1200px,92vw);margin-inline:auto;padding:7.5rem 0 2.2rem;color:#fff}
+.hero-in-split{display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;flex-wrap:wrap}
+.hero-copy{flex:1 1 480px;max-width:640px}
 .hero-eyebrow{color:var(--ochre-2);margin-bottom:1.1rem;display:flex;align-items:center;gap:.7rem}
 .hero-eyebrow .ln{width:34px;height:1px;background:var(--ochre-2);display:inline-block}
 .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);max-width:16ch;color:#fff}
@@ -72,13 +75,16 @@ header.solid .burger span{background:var(--ink)}
 .hero h1 .paint::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.16em;background:var(--ochre);opacity:.35;border-radius:3px;z-index:-1;transform:rotate(-.6deg)}
 .hero p.sub{margin-top:1.4rem;font-size:clamp(1.02rem,1.7vw,1.22rem);max-width:52ch;color:rgba(255,255,255,.9)}
 .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
-.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:3.2rem;flex-wrap:wrap}
+.hero-foot{margin-top:2.6rem}
 .datastrip{display:flex;gap:1.6rem;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .datastrip span{display:flex;align-items:center;gap:.45rem}
 .datastrip .d{width:6px;height:6px;border-radius:50%;background:var(--ochre-2);box-shadow:0 0 0 4px rgba(234,161,0,.2)}
-.hero-sound{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,26,24,.35);backdrop-filter:blur(6px);color:#fff;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.3s}
-.hero-sound:hover{background:rgba(10,26,24,.55);border-color:rgba(255,255,255,.5)}
-.hero-sound svg{width:18px;height:18px;flex-shrink:0}
+.hero-videocard{position:relative;flex:0 0 auto;width:min(320px,74vw);aspect-ratio:478/850;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:3px solid rgba(255,255,255,.28);background:#0d2422}
+.hero-videocard video{width:100%;height:100%;object-fit:cover;display:block}
+.hero-videocard-tag{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(10,26,24,.55);backdrop-filter:blur(6px);color:#fff;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem .7rem;border-radius:10px;display:flex;align-items:center;gap:.4rem}
+.hero-sound{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,26,24,.5);backdrop-filter:blur(6px);color:#fff;cursor:pointer;transition:.3s}
+.hero-sound:hover{background:rgba(10,26,24,.75)}
+.hero-sound svg{width:16px;height:16px}
 .hero-sound .ic-on{display:none}
 .hero-sound.on .ic-off{display:none}
 .hero-sound.on .ic-on{display:block}
@@ -268,7 +274,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
   .price-grid{grid-template-columns:1fr}
   .gal-grid{grid-template-columns:1fr;height:auto}
   .gal-item{aspect-ratio:16/10}.gal-item:first-child{grid-row:auto}
-  .thumbs{display:none}
+  .hero-in-split{flex-direction:column;align-items:flex-start}
+  .hero-videocard{align-self:center;margin-top:2rem}
 }
 @media(max-width:560px){.svc-grid{grid-template-columns:1fr}.hero h1 .paint{white-space:normal}.chatbox{right:10px;left:10px;width:auto;bottom:90px;max-height:66vh}.chat-fab{right:16px;bottom:16px;width:56px;height:56px}.chat-fab-tip{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -311,32 +318,37 @@ footer{background:var(--ink);color:rgba(255,255,255,.7);padding:3.4rem 0 2rem}
 
 <!-- HERO -->
 <section class="hero" id="inicio">
-  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/frentealto.jpeg">
-    <source src="assets/video-drone-praia.mp4" type="video/mp4">
-  </video>
+  <div class="hero-bg"></div>
   <div class="scrim"></div>
-  <div class="hero-in">
-    <div class="hero-eyebrow eyebrow reveal in"><span class="ln"></span> Bertioga · Rio da Praia · desde 2013</div>
-    <h1 class="reveal in" data-d="1">Sua vaga <span class="paint">pé na areia</span> em Bertioga</h1>
-    <p class="sub reveal in" data-d="2">Estacionamento familiar ao lado do Sesc, com seguro completo, banheiros, duchas e pulseira de acesso. Você chega, deixa o carro e atravessa direto pra praia.</p>
-    <div class="hero-cta reveal in" data-d="3">
-      <a href="https://wa.me/5513997278944?text=Ol%C3%A1!%20Quero%20reservar%20uma%20vaga" target="_blank" rel="noopener" class="btn btn-primary">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.8l-.4-.2-2.8.8.8-2.7-.2-.4A8 8 0 0112 4z"/></svg>
-        Reservar no WhatsApp
-      </a>
-      <a href="#galeria" class="btn btn-ghost">Ver o pátio</a>
-    </div>
-    <div class="hero-foot">
-      <div class="datastrip reveal in">
-        <span><span class="d"></span> Vista aérea · drone</span>
-        <span>Horário 08h–18h</span>
-        <span>Ao lado do Sesc Bertioga</span>
+  <div class="hero-in hero-in-split">
+    <div class="hero-copy">
+      <div class="hero-eyebrow eyebrow reveal in"><span class="ln"></span> Bertioga · Rio da Praia · desde 2013</div>
+      <h1 class="reveal in" data-d="1">Sua vaga <span class="paint">pé na areia</span> em Bertioga</h1>
+      <p class="sub reveal in" data-d="2">Estacionamento familiar ao lado do Sesc, com seguro completo, banheiros, duchas e pulseira de acesso. Você chega, deixa o carro e atravessa direto pra praia.</p>
+      <div class="hero-cta reveal in" data-d="3">
+        <a href="https://wa.me/5513997278944?text=Ol%C3%A1!%20Quero%20reservar%20uma%20vaga" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm0 2a8 8 0 11-4.2 14.8l-.4-.2-2.8.8.8-2.7-.2-.4A8 8 0 0112 4z"/></svg>
+          Reservar no WhatsApp
+        </a>
+        <a href="#galeria" class="btn btn-ghost">Ver o pátio</a>
       </div>
+      <div class="hero-foot">
+        <div class="datastrip reveal in">
+          <span><span class="d"></span> Vista aérea · drone</span>
+          <span>Horário 08h–18h</span>
+          <span>Ao lado do Sesc Bertioga</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-videocard reveal in" data-d="2">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/frentealto.jpeg">
+        <source src="assets/video-drone-praia.mp4" type="video/mp4">
+      </video>
       <button type="button" class="hero-sound" id="heroSound" aria-label="Ativar som do vídeo" aria-pressed="false">
         <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round"/><path d="M16 9l5 6M21 9l-5 6" stroke-linecap="round"/></svg>
         <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H3v6h3l5 4V5z" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12" stroke-linecap="round"/></svg>
-        <span>Som</span>
       </button>
+      <span class="hero-videocard-tag">🎥 Vídeo aéreo · pátio de frente pro mar</span>
     </div>
   </div>
   <div class="scrollcue"><span>ROLE</span><span class="bar"></span></div>
