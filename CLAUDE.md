@@ -32,7 +32,9 @@ Estes são os dados reais. Não invente nem altere nenhum deles sem que eu peça
 | WhatsApp | (13) 99727-8944 → `https://wa.me/5513997278944` |
 | Instagram | @erivanestacionamento |
 
-**Incluso no valor:** vaga numerada em pátio murado, banheiros, duchas, pulseira de acesso impermeável (entra e sai à vontade dentro do horário), acessibilidade para PCD.
+**Incluso no valor:** vaga numerada em pátio murado, banheiros, duchas, pulseira de acesso impermeável, acessibilidade para PCD.
+
+**Regra da pulseira (corrigida em 2026-12-07):** a pulseira fica com o cliente durante toda a permanência e só é retirada na saída final. **Não é entra-e-sai livre** — é uma entrada e uma saída, não várias idas e vindas pelo portão.
 
 ### Nunca escreva no site
 

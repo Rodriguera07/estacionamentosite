@@ -9,12 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#071a19; --ink-1:#0c2523; --ink-2:#123330; --ink-3:#1a423d;
-  --sand:#f4ebdb; --sand-2:#cbd8d2; --sand-3:#93a9a3;
-  --gold:#f0b429; --gold-2:#ffd166; --gold-deep:#a8710a;
+  --ink:#081d1a; --ink-1:#0e2a27; --ink-2:#123a35; --ink-3:#1b4a44;
+  --sand:#f6efe2; --sand-2:#cbd8d2; --sand-3:#93a9a3;
+  --gold:#f2b53c; --gold-2:#ffd166; --gold-deep:#a8710a; --ember:#ff8a5c;
   --surf:#7fd4c1; --red:#c0392b;
-  --paper:#f5ede0; --paper-2:#ebdfcc; --paper-ink:#0c2523; --paper-mut:#5d716b;
-  --line:rgba(244,235,219,.13); --line-2:rgba(244,235,219,.24); --line-dark:rgba(12,37,35,.14);
+  --paper:#f5ede0; --paper-2:#ebdfcc; --paper-ink:#0e2a27; --paper-mut:#5d716b;
+  --line:rgba(246,239,226,.13); --line-2:rgba(246,239,226,.24); --line-dark:rgba(14,42,39,.14);
   --ochre:var(--gold); --ochre-2:var(--gold-2); --ochre-deep:var(--gold-deep);
   --ocean:var(--surf); --ocean-2:var(--surf);
   --card:var(--ink-1); --mut:var(--sand-3);
@@ -38,13 +38,16 @@ section{position:relative}
 ::selection{background:var(--gold);color:var(--ink)}
 :focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:6px}
 
+/* grão sutil — textura de profundidade sobre todo o site */
+body::before{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.035;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
 /* ---------- header ---------- */
 header{position:fixed;inset:0 0 auto;z-index:60;transition:.35s var(--ease)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0;transition:.35s var(--ease)}
-header.solid{background:rgba(7,26,25,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.solid{background:rgba(8,29,26,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header.solid .nav{padding:.7rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;font-family:var(--disp);font-weight:800;font-size:1.15rem;color:var(--sand);transition:.35s var(--ease)}
-.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 6px 18px -6px rgba(240,180,41,.7);flex:0 0 40px}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:1.3rem;box-shadow:0 6px 18px -6px rgba(242,181,60,.7);flex:0 0 40px}
 .brand small{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:.28em;font-weight:500;opacity:.8;margin-top:1px}
 .navlinks{display:flex;gap:.3rem;align-items:center}
 .navlinks a{padding:.5rem .85rem;border-radius:999px;font-weight:600;font-size:.93rem;color:var(--sand-2);transition:.2s}
@@ -52,22 +55,26 @@ header.solid .nav{padding:.7rem 0}
 .navlinks a.active{color:var(--gold-2)}
 .btn{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--disp);font-weight:700;font-size:.95rem;padding:.72rem 1.2rem;border-radius:999px;cursor:pointer;border:1.5px solid transparent;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);white-space:nowrap}
 .btn svg{width:18px;height:18px;flex:none}
-.btn-primary{background:var(--gold);color:#0b1f1d;box-shadow:0 12px 30px -12px rgba(240,180,41,.7)}
-.btn-primary:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(240,180,41,.85)}
+.btn-primary{position:relative;overflow:hidden;background:var(--gold);color:#0b1f1d;box-shadow:0 12px 30px -12px rgba(242,181,60,.7)}
+.btn-primary:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(242,181,60,.85)}
+.btn-primary::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s var(--ease)}
+.btn-primary:hover::after{left:120%}
 .btn-ghost{background:transparent;color:var(--sand);border-color:var(--line-2)}
 .btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
 .btn-dark{background:var(--ink-1);color:var(--sand)}
 .btn-dark:hover{background:var(--ink-2);transform:translateY(-2px)}
 .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
 .burger span{width:24px;height:2px;background:var(--sand);border-radius:2px;transition:.3s}
+.scrollbar{position:absolute;left:0;bottom:0;width:100%;height:2px;overflow:hidden}
+.scrollbar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink)}
 .hero-bg{position:absolute;inset:0;z-index:0;background-image:var(--img1);background-size:cover;background-position:center;animation:heroZoom 24s ease-in-out infinite alternate}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .scrim{position:absolute;inset:0;z-index:1;background:
-  linear-gradient(90deg,rgba(7,26,25,.82) 0%,rgba(7,26,25,.55) 38%,rgba(7,26,25,.12) 70%,transparent 100%),
-  linear-gradient(0deg,rgba(7,26,25,.78) 0%,rgba(7,26,25,.15) 32%,transparent 55%)}
+  linear-gradient(90deg,rgba(8,29,26,.82) 0%,rgba(8,29,26,.55) 38%,rgba(8,29,26,.12) 70%,transparent 100%),
+  linear-gradient(0deg,rgba(8,29,26,.78) 0%,rgba(8,29,26,.15) 32%,transparent 55%)}
 .hero-in{position:relative;z-index:2;max-width:var(--maxw);margin-inline:auto;padding:7.5rem var(--pad) 2.2rem;color:var(--sand)}
 .hero-in-split{display:flex;justify-content:space-between;align-items:flex-end;gap:2.5rem;flex-wrap:wrap}
 .hero-copy{flex:1 1 480px;max-width:640px}
@@ -76,31 +83,30 @@ header.solid .nav{padding:.7rem 0}
 .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);max-width:16ch;color:var(--sand)}
 .hero h1 .paint{position:relative;color:var(--gold-2);white-space:nowrap}
 .hero h1 .paint::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.16em;background:var(--gold);opacity:.35;border-radius:3px;z-index:-1;transform:rotate(-.6deg)}
-.hero p.sub{margin-top:1.4rem;font-size:clamp(1.02rem,1.7vw,1.22rem);max-width:52ch;color:rgba(244,235,219,.88)}
+.hero p.sub{margin-top:1.4rem;font-size:clamp(1.02rem,1.7vw,1.22rem);max-width:52ch;color:rgba(246,239,226,.88)}
 .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
 .hero-foot{margin-top:2.6rem}
-.datastrip{display:flex;gap:1.6rem;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,235,219,.7)}
+.datastrip{display:flex;gap:1.6rem;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,239,226,.7)}
 .datastrip span{display:flex;align-items:center;gap:.45rem}
-.datastrip .d{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px rgba(240,180,41,.2)}
+.datastrip .d{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px rgba(242,181,60,.2)}
 .hero-videocard{position:relative;flex:0 0 auto;width:min(320px,74vw);aspect-ratio:478/850;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);border:3px solid var(--line-2);background:var(--ink-1)}
 .hero-videocard video{width:100%;height:100%;object-fit:cover;display:block}
-.hero-videocard-tag{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(7,26,25,.6);backdrop-filter:blur(6px);color:var(--sand);font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem .7rem;border-radius:10px;display:flex;align-items:center;gap:.4rem}
-.hero-sound{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-2);background:rgba(7,26,25,.55);backdrop-filter:blur(6px);color:var(--sand);cursor:pointer;transition:.3s}
-.hero-sound:hover{background:rgba(7,26,25,.8)}
+.hero-videocard-tag{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(8,29,26,.6);backdrop-filter:blur(6px);color:var(--sand);font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:.5rem .7rem;border-radius:10px;display:flex;align-items:center;gap:.4rem}
+.hero-sound{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-2);background:rgba(8,29,26,.55);backdrop-filter:blur(6px);color:var(--sand);cursor:pointer;transition:.3s}
+.hero-sound:hover{background:rgba(8,29,26,.8)}
 .hero-sound svg{width:16px;height:16px}
 .hero-sound .ic-on{display:none}
 .hero-sound.on .ic-off{display:none}
 .hero-sound.on .ic-on{display:block}
-.scrollcue{position:absolute;left:50%;bottom:1.3rem;transform:translateX(-50%);z-index:3;color:rgba(244,235,219,.55);font-family:var(--mono);font-size:.62rem;letter-spacing:.25em;display:flex;flex-direction:column;align-items:center;gap:.4rem}
-.scrollcue .bar{width:1px;height:34px;background:linear-gradient(rgba(244,235,219,.55),transparent);animation:cue 2s ease-in-out infinite}
+.scrollcue{position:absolute;left:50%;bottom:1.3rem;transform:translateX(-50%);z-index:3;color:rgba(246,239,226,.55);font-family:var(--mono);font-size:.62rem;letter-spacing:.25em;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.scrollcue .bar{width:1px;height:34px;background:linear-gradient(rgba(246,239,226,.55),transparent);animation:cue 2s ease-in-out infinite}
 @keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
 
-/* ---------- trust bar ---------- */
-.trust{background:var(--gold);color:var(--ink)}
-.trust .wrap{display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;justify-content:space-between;padding:1.05rem 0}
-.trust .ti{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.92rem}
-.trust .ti svg{width:20px;height:20px;flex:0 0 20px}
-.trust .ti .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65;display:block;font-weight:600}
+/* ---------- trust strip (inline, dentro do sobre) ---------- */
+.trust-inline{display:flex;flex-wrap:wrap;gap:1.4rem 2rem;margin-top:2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+.trust-inline .ti{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.88rem;color:var(--sand)}
+.trust-inline .ti svg{width:19px;height:19px;flex:0 0 19px;color:var(--gold-2)}
+.trust-inline .ti .lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sand-3);display:block;font-weight:600}
 
 /* ---------- generic section ---------- */
 .sec{padding:clamp(4rem,9vw,7rem) 0}
@@ -127,25 +133,35 @@ header.solid .nav{padding:.7rem 0}
 
 /* services */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.6rem}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;transition:.25s var(--ease);position:relative;overflow:hidden}
+.svc{--mx:50%;--my:50%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;transition:.25s var(--ease);position:relative;overflow:hidden}
 .svc:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
-.svc .ic{width:48px;height:48px;border-radius:13px;background:rgba(240,180,41,.14);color:var(--gold-deep);display:grid;place-items:center;margin-bottom:1rem}
+.svc::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s var(--ease);background:radial-gradient(240px circle at var(--mx) var(--my),rgba(242,181,60,.16),transparent 70%)}
+.svc:hover::before{opacity:1}
+.svc .ic{width:48px;height:48px;border-radius:13px;background:rgba(242,181,60,.14);color:var(--gold-deep);display:grid;place-items:center;margin-bottom:1rem}
 .svc .ic svg{width:24px;height:24px}
 .svc h3{font-size:1.15rem;margin-bottom:.4rem;color:var(--sand)}
 .svc p{color:var(--sand-3);font-size:.94rem}
 .svc .no{position:absolute;top:1.1rem;right:1.3rem;font-family:var(--mono);font-size:.8rem;color:var(--line-2)}
+.svc.svc-photo{padding:0}
+.svc-img{aspect-ratio:16/10;background-size:cover;background-position:center}
+.svc-body{padding:1.5rem 1.6rem 1.6rem;position:relative;z-index:1}
+.svc-photo .no{color:var(--sand);opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.svc-photo .svc-body .ic{margin-top:-2.4rem;background:var(--ink);color:var(--gold-2);box-shadow:0 0 0 4px var(--card)}
 
 /* pricing — seção clara, contraste com o resto do site escuro */
 .pricing{background:var(--paper);color:var(--paper-ink)}
 .pricing .head h2{color:var(--paper-ink)}
 .pricing .head p{color:var(--paper-mut)}
 .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;max-width:760px;margin:2.6rem auto 0}
-.price{position:relative;background:#fff;border:1px solid var(--line-dark);border-radius:var(--r-lg);padding:2rem 1.8rem;overflow:visible;box-shadow:var(--shadow-sm)}
+.price{--mx:50%;--my:50%;position:relative;background:#fff;border:1px solid var(--line-dark);border-radius:var(--r-lg);padding:2rem 1.8rem;overflow:visible;box-shadow:var(--shadow-sm)}
+.price::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .35s var(--ease);background:radial-gradient(240px circle at var(--mx) var(--my),rgba(242,181,60,.16),transparent 70%)}
+.price:hover::before{opacity:1}
 .price.feat{border-color:var(--gold)}
 .price .hole{position:absolute;top:22px;right:22px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:2px solid var(--line-dark)}
 .price .pk{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
 .price h3{font-size:1.6rem;margin:.5rem 0 1rem;color:var(--paper-ink)}
 .price .val{font-family:var(--mono);font-weight:600;font-size:3rem;color:var(--paper-ink);line-height:1;display:flex;align-items:baseline;gap:.3rem}
+.price.feat .val{color:var(--ember)}
 .price .val small{font-size:1rem;color:var(--paper-mut)}
 .price .per{font-family:var(--mono);font-size:.78rem;color:var(--paper-mut);margin-top:.4rem;letter-spacing:.06em}
 .price ul{list-style:none;margin:1.4rem 0 1.6rem;display:flex;flex-direction:column;gap:.6rem}
@@ -158,12 +174,12 @@ header.solid .nav{padding:.7rem 0}
 .gal-grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:1rem;margin-top:2.6rem;height:min(74vh,620px)}
 .gal-item{position:relative;border-radius:var(--r);overflow:hidden;cursor:pointer;background-size:cover;background-position:center}
 .gal-item:first-child{grid-row:1/3}
-.gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,26,25,.6),transparent 45%);opacity:0;transition:.3s}
+.gal-item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,29,26,.6),transparent 45%);opacity:0;transition:.3s}
 .gal-item:hover::after{opacity:1}
 .gal-item .cap{position:absolute;left:16px;bottom:14px;color:var(--sand);font-weight:600;transform:translateY(8px);opacity:0;transition:.3s;z-index:2}
 .gal-item:hover .cap{transform:none;opacity:1}
 .gal-item .cap small{display:block;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.gal-item .exp{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(244,235,219,.18);backdrop-filter:blur(6px);display:grid;place-items:center;color:var(--sand);opacity:0;transition:.3s;z-index:2}
+.gal-item .exp{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(246,239,226,.18);backdrop-filter:blur(6px);display:grid;place-items:center;color:var(--sand);opacity:0;transition:.3s;z-index:2}
 .gal-item:hover .exp{opacity:1}
 
 /* aerial video */
@@ -173,7 +189,7 @@ header.solid .nav{padding:.7rem 0}
 .aerial-video video{width:100%;height:100%;object-fit:cover;display:block}
 .aerial-tags{display:flex;flex-direction:column;gap:.6rem;margin-top:1.7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sand-3)}
 .aerial-tags span{display:flex;align-items:center;gap:.55rem}
-.aerial-tags .d{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px rgba(240,180,41,.18);flex:0 0 6px}
+.aerial-tags .d{width:6px;height:6px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 4px rgba(242,181,60,.18);flex:0 0 6px}
 
 /* location */
 .loc{background:var(--ink-1)}
@@ -191,7 +207,7 @@ header.solid .nav{padding:.7rem 0}
 /* final cta */
 .final{background:var(--gold);color:var(--ink);text-align:center}
 .final h2{font-size:clamp(2rem,5vw,3.4rem);max-width:18ch;margin-inline:auto}
-.final p{max-width:48ch;margin:1rem auto 2rem;font-size:1.08rem;color:rgba(7,26,25,.78)}
+.final p{max-width:48ch;margin:1rem auto 2rem;font-size:1.08rem;color:rgba(8,29,26,.78)}
 .final .btn-dark{padding:.9rem 1.6rem;font-size:1.05rem}
 
 /* footer */
@@ -203,6 +219,11 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
 .foot-col h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-bottom:.9rem;font-weight:600}
 .foot-col a{display:block;padding:.28rem 0;font-size:.93rem;transition:.2s}
 .foot-col a:hover{color:var(--sand)}
+.foot-hours{display:flex;align-items:center;gap:.5rem;margin-top:1.1rem;font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;color:var(--surf)}
+.foot-hours svg{width:15px;height:15px;flex:0 0 15px}
+.foot-link{display:flex;align-items:center;gap:.6rem}
+.foot-link svg{width:16px;height:16px;flex:0 0 16px;color:var(--gold-2);opacity:.85;transition:.2s}
+.foot-link:hover svg{opacity:1;transform:scale(1.08)}
 .foot-bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.4rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--sand-3)}
 .foot-credit{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 .foot-credit span{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--sand-3)}
@@ -210,22 +231,29 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
 .foot-credit a:hover{opacity:.85}
 .foot-credit img{height:26px;width:auto;display:block;background:#fff;border-radius:6px;padding:.3rem .5rem}
 
+/* ---------- separação entre seções ---------- */
+.wave{line-height:0;position:relative;z-index:2}
+.wave svg{display:block;width:100%;height:clamp(26px,4.5vw,54px)}
 /* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:0;transform:translateY(44px) scale(.96);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
 .reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}.reveal[data-d="3"]{transition-delay:.24s}
+.reveal-l{opacity:0;transform:translateX(-50px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-l.in{opacity:1;transform:none}
+.reveal-r{opacity:0;transform:translateX(50px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal-r.in{opacity:1;transform:none}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1.2rem;background:rgba(7,26,25,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.3s}
+.lb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:1.2rem;background:rgba(8,29,26,.92);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.3s}
 .lb.on{opacity:1;pointer-events:auto}
 .lb img{max-width:min(1000px,94vw);max-height:86vh;border-radius:16px;box-shadow:var(--shadow);transform:scale(.94);transition:.3s}
 .lb.on img{transform:none}
 .lb-x{position:absolute;top:20px;right:22px;width:46px;height:46px;border-radius:50%;background:var(--line);border:1px solid var(--line-2);color:var(--sand);cursor:pointer;display:grid;place-items:center}
 
 /* chatbox */
-.chat-fab{position:fixed;right:20px;bottom:20px;z-index:70;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold-deep));color:var(--ink);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(240,180,41,.75);transition:transform .25s var(--ease),box-shadow .25s var(--ease);border:0;cursor:pointer;animation:chatBounce 2.6s ease 1.2s 2}
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:70;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold-2),var(--gold-deep));color:var(--ink);display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(242,181,60,.75);transition:transform .25s var(--ease),box-shadow .25s var(--ease);border:0;cursor:pointer;animation:chatBounce 2.6s ease 1.2s 2}
 .chat-fab::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--gold-2);opacity:0;animation:chatPing 2.6s ease-out .4s infinite}
-.chat-fab:hover{transform:scale(1.1) rotate(-4deg);box-shadow:0 20px 42px -10px rgba(240,180,41,.9)}
+.chat-fab:hover{transform:scale(1.1) rotate(-4deg);box-shadow:0 20px 42px -10px rgba(242,181,60,.9)}
 .chat-fab svg{width:28px;height:28px;position:relative}
 .chat-fab .td{animation:typeDot 1.3s infinite ease-in-out}
 .chat-fab .td:nth-of-type(2){animation-delay:.15s}
@@ -263,6 +291,14 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
 .chat-send:hover{background:var(--gold-2)}
 .chat-hint{font-family:var(--mono);font-size:.68rem;color:var(--sand-3);margin-top:.4rem;padding:0 .2rem}
 
+/* ---------- trilha lateral (scrollspy visual) ---------- */
+.rail{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:16px}
+.rail a{width:8px;height:8px;border-radius:50%;background:var(--line-2);transition:transform .3s var(--ease),background-color .3s var(--ease);position:relative}
+.rail a.active{background:var(--gold);transform:scale(1.6)}
+.rail a::after{content:attr(data-label);position:absolute;right:16px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--sand);background:var(--ink-1);padding:.3rem .6rem;border-radius:7px;opacity:0;pointer-events:none;transition:.2s}
+.rail a:hover::after{opacity:1}
+@media(max-width:1180px){.rail{display:none}}
+
 /* mobile menu */
 .mmenu{position:fixed;inset:0;z-index:65;background:var(--ink);color:var(--sand);display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:2rem;transform:translateX(100%);transition:transform .4s var(--ease)}
 .mmenu.open{transform:none}
@@ -283,7 +319,7 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
   .scrollcue{display:none}
 }
 @media(max-width:560px){.svc-grid{grid-template-columns:1fr}.hero h1 .paint{white-space:normal}.chatbox{right:10px;left:10px;width:auto;bottom:90px;max-height:66vh}.chat-fab{right:16px;bottom:16px;width:56px;height:56px}.chat-fab-tip{display:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.reveal-l,.reveal-r{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
@@ -308,6 +344,7 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <div class="scrollbar"><div class="scrollbar-fill" id="scrollFill"></div></div>
 </header>
 
 <div class="mmenu" id="mmenu">
@@ -320,6 +357,15 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
   <a href="#vista-aerea">Vista aérea</a>
   <a href="#local">Localização</a>
 </div>
+
+<nav class="rail" id="rail" aria-hidden="true">
+  <a href="#sobre" data-id="sobre" data-label="Sobre"></a>
+  <a href="#servicos" data-id="servicos" data-label="Serviços"></a>
+  <a href="#precos" data-id="precos" data-label="Preços"></a>
+  <a href="#galeria" data-id="galeria" data-label="Galeria"></a>
+  <a href="#vista-aerea" data-id="vista-aerea" data-label="Vista aérea"></a>
+  <a href="#local" data-id="local" data-label="Localização"></a>
+</nav>
 
 <!-- HERO -->
 <section class="hero" id="inicio">
@@ -359,21 +405,13 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
   <div class="scrollcue"><span>ROLE</span><span class="bar"></span></div>
 </section>
 
-<!-- TRUST -->
-<section class="trust">
-  <div class="wrap">
-    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="lbl">Proteção</span>Pátio murado</span></div>
-    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 14c3-2 5-2 8 0s5 2 8 0M4 10c3-2 5-2 8 0s5 2 8 0M4 6c3-2 5-2 8 0s5 2 8 0" stroke-linecap="round"/></svg><span><span class="lbl">Conforto</span>Banheiros &amp; duchas</span></div>
-    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M8 8l-3-3M16 8l3-3M8 16l-3 3M16 16l3 3" stroke-linecap="round"/></svg><span><span class="lbl">Acesso</span>Pulseira impermeável</span></div>
-    <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20c3-3 6-3 9 0M3 16c3-3 6-3 9 0" stroke-linecap="round"/><circle cx="17" cy="7" r="3"/></svg><span><span class="lbl">Localização</span>Pé na areia</span></div>
-  </div>
-</section>
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--ink-1)"/></svg></div>
 
 <!-- SOBRE -->
 <section class="sec about" id="sobre">
   <div class="wrap about-grid">
-    <div class="about-txt reveal">
-      <span class="eyebrow">Quem é a Erivan</span>
+    <div class="about-txt reveal reveal-l">
+      <span class="eyebrow">01 · Quem é a Erivan</span>
       <h2 style="font-size:clamp(2rem,4.4vw,3.1rem);margin:.7rem 0 .4rem">Um pátio de família, <span class="accent">na frente do mar</span></h2>
       <p>Desde 2013 recebendo quem vem curtir Bertioga. Nosso terreno fica de frente pra faixa de areia, ao lado do Sesc, cercado de coqueiros — o carro fica guardado enquanto você aproveita o dia sem preocupação.</p>
       <p>Trabalhamos com controle de acesso por pulseira impermeável, estrutura com banheiros e duchas, vagas para carro e moto, e acessibilidade para PCD. Tudo com atendimento próximo, do jeito que você espera de um negócio local.</p>
@@ -382,38 +420,56 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
         <div class="f"><div class="n" data-count="50" data-suffix="">0</div><div class="k">Vagas no pátio</div></div>
         <div class="f"><div class="n" data-count="100" data-suffix="%">0</div><div class="k">Vagas numeradas</div></div>
       </div>
+      <div class="trust-inline">
+        <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="lbl">Proteção</span>Pátio murado</span></div>
+        <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 14c3-2 5-2 8 0s5 2 8 0M4 10c3-2 5-2 8 0s5 2 8 0M4 6c3-2 5-2 8 0s5 2 8 0" stroke-linecap="round"/></svg><span><span class="lbl">Conforto</span>Banheiros &amp; duchas</span></div>
+        <div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20c3-3 6-3 9 0M3 16c3-3 6-3 9 0" stroke-linecap="round"/><circle cx="17" cy="7" r="3"/></svg><span><span class="lbl">Localização</span>Pé na areia</span></div>
+      </div>
     </div>
-    <div class="about-photo reveal" data-d="1">
+    <div class="about-photo reveal reveal-r" data-d="1">
       <div class="ph" style="background-image:var(--img3)"></div>
       <div class="tag"><span class="mark">E</span><span>Erivan Estacionamento<small>RIO DA PRAIA · BERTIOGA-SP</small></span></div>
     </div>
   </div>
 </section>
 
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--ink)"/></svg></div>
+
 <!-- SERVIÇOS -->
 <section class="sec" id="servicos">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">O que oferecemos</span>
+      <span class="eyebrow">02 · O que oferecemos</span>
       <h2>Tudo pronto pra você <span class="accent-o">só pensar na praia</span></h2>
       <p>Estrutura completa para o seu dia render — do estacionamento à volta da areia.</p>
     </div>
     <div class="svc-grid">
-      <div class="svc reveal"><span class="no mono">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13M5 13h14v4H5zM7 17v2M17 17v2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Carro e moto</h3><p>Vagas dimensionadas para automóveis e motos, com organização por numeração no pátio.</p></div>
-      <div class="svc reveal" data-d="1"><span class="no mono">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M4 10l8-6 8 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14v3" stroke-linecap="round"/></svg></div><h3>Pátio murado e numerado</h3><p>Vaga numerada dentro de um pátio fechado — fácil de achar seu lugar na volta da praia.</p></div>
-      <div class="svc reveal" data-d="2"><span class="no mono">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 13c3-2 5-2 8 0s5 2 8 0M4 9c3-2 5-2 8 0s5 2 8 0" stroke-linecap="round"/></svg></div><h3>Banheiros e duchas</h3><p>Lave a areia dos pés e troque de roupa antes de ir embora. Volte pra casa renovado.</p></div>
-      <div class="svc reveal"><span class="no mono">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M8 8L5 5M16 8l3-3M8 16l-3 3M16 16l3 3" stroke-linecap="round"/></svg></div><h3>Pulseira de acesso</h3><p>Pulseira impermeável para entrar e sair com segurança, sem depender de tíquete de papel.</p></div>
+      <div class="svc svc-photo reveal">
+        <div class="svc-img" style="background-image:url('assets/svc-carro-moto.jpg')"></div>
+        <div class="svc-body"><span class="no mono">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l1.5-4.5A2 2 0 018.4 7h7.2a2 2 0 011.9 1.5L19 13M5 13h14v4H5zM7 17v2M17 17v2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Carro e moto</h3><p>Vagas dimensionadas para automóveis e motos, com organização por numeração no pátio.</p></div>
+      </div>
+      <div class="svc svc-photo reveal" data-d="1">
+        <div class="svc-img" style="background-image:url('assets/svc-patio-numerado.jpg')"></div>
+        <div class="svc-body"><span class="no mono">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M4 10l8-6 8 6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14v3" stroke-linecap="round"/></svg></div><h3>Pátio murado e numerado</h3><p>Vaga numerada dentro de um pátio fechado — fácil de achar seu lugar na volta da praia.</p></div>
+      </div>
+      <div class="svc svc-photo reveal" data-d="2">
+        <div class="svc-img" style="background-image:url('assets/svc-banheiros.jpg')"></div>
+        <div class="svc-body"><span class="no mono">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 13c3-2 5-2 8 0s5 2 8 0M4 9c3-2 5-2 8 0s5 2 8 0" stroke-linecap="round"/></svg></div><h3>Banheiros e duchas</h3><p>Lave a areia dos pés e troque de roupa antes de ir embora. Volte pra casa renovado.</p></div>
+      </div>
+      <div class="svc reveal"><span class="no mono">04</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M8 8L5 5M16 8l3-3M8 16l-3 3M16 16l3 3" stroke-linecap="round"/></svg></div><h3>Pulseira de acesso</h3><p>Impermeável e de uso contínuo durante toda a sua permanência. Ela só deve ser removida na saída definitiva — não é permitido sair e retornar ao local (válida para uma entrada e uma saída).</p></div>
       <div class="svc reveal" data-d="1"><span class="no mono">05</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.2"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke-linecap="round"/></svg></div><h3>Acessibilidade PCD</h3><p>Espaço preparado para receber pessoas com deficiência com mais conforto e autonomia.</p></div>
       <div class="svc reveal" data-d="2"><span class="no mono">06</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 4-4 4M21 7H8a4 4 0 00-4 4v0M7 21l-4-4 4-4M3 17h13a4 4 0 004-4v0" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Atendimento local</h3><p>Reserva rápida pelo WhatsApp e gente de Bertioga cuidando do seu carro de perto.</p></div>
     </div>
   </div>
 </section>
 
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--paper)"/></svg></div>
+
 <!-- PREÇOS -->
 <section class="sec pricing" id="precos">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow on-paper">Valores por período</span>
+      <span class="eyebrow on-paper">03 · Valores por período</span>
       <h2>Preço simples, <span style="color:var(--gold-deep)">sem surpresa</span></h2>
       <p>Um valor único das 08h às 18h — com toda a estrutura inclusa.</p>
     </div>
@@ -448,11 +504,13 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
   </div>
 </section>
 
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--ink)"/></svg></div>
+
 <!-- GALERIA -->
 <section class="sec" id="galeria">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Vista de cima</span>
+      <span class="eyebrow">04 · Vista de cima</span>
       <h2>O pátio e a <span class="accent">praia em frente</span></h2>
       <p>Imagens reais do estacionamento e da faixa de areia logo ali. Clique para ampliar.</p>
     </div>
@@ -464,16 +522,18 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
   </div>
 </section>
 
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--ink-1)"/></svg></div>
+
 <!-- VISTA AÉREA -->
 <section class="sec aerial" id="vista-aerea">
   <div class="wrap aerial-grid">
-    <div class="aerial-video reveal">
+    <div class="aerial-video reveal reveal-l">
       <video id="aerialVideo" controls muted loop playsinline preload="metadata" poster="assets/frentealto.jpeg">
         <source src="assets/video-drone-praia.mp4" type="video/mp4">
       </video>
     </div>
-    <div class="aerial-txt reveal" data-d="1">
-      <span class="eyebrow">Imagens aéreas</span>
+    <div class="aerial-txt reveal reveal-r" data-d="1">
+      <span class="eyebrow">05 · Imagens aéreas</span>
       <h2>Veja de cima: é <span class="accent">pé na areia</span> mesmo</h2>
       <p>Gravamos de drone pra você conferir com os próprios olhos: nosso pátio fica literalmente de frente pro mar, colado na faixa de areia do Rio da Praia. Estacionou, atravessou a rua, chegou na água.</p>
       <div class="aerial-tags">
@@ -484,26 +544,30 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
   </div>
 </section>
 
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--ink-1)"/></svg></div>
+
 <!-- LOCALIZAÇÃO -->
 <section class="sec loc" id="local">
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:2.4rem">
-      <span class="eyebrow">Como chegar</span>
+      <span class="eyebrow">06 · Como chegar</span>
       <h2>Fácil de achar, <span class="accent-o">difícil de esquecer</span></h2>
     </div>
     <div class="loc-grid">
-      <div class="loc-card reveal">
+      <div class="loc-card reveal reveal-l">
         <div class="loc-row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Endereço</b><span>Av. Tomé de Souza, 3489 — Rio da Praia, Bertioga-SP · CEP 11256-005</span></div></div>
         <div class="loc-row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><b>Horário</b><span>Todos os dias, das 08h às 18h (por período)</span></div></div>
         <div class="loc-row"><div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2z"/></svg></div><div><b>WhatsApp</b><span>(13) 99727-8944 · reserva e informações</span></div></div>
         <a href="https://www.google.com/maps/search/?api=1&query=Av.+Tom%C3%A9+de+Souza,+3489,+Bertioga+SP" target="_blank" rel="noopener" class="btn btn-dark" style="margin-top:1.4rem;width:100%;justify-content:center">Abrir no Google Maps</a>
       </div>
-      <div class="mapwrap reveal" data-d="1">
+      <div class="mapwrap reveal reveal-r" data-d="1">
         <iframe loading="lazy" title="Mapa" src="https://www.google.com/maps?q=Av.%20Tom%C3%A9%20de%20Souza,%203489,%20Bertioga%20SP&output=embed"></iframe>
       </div>
     </div>
   </div>
 </section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--gold)"/></svg></div>
 
 <!-- CTA FINAL -->
 <section class="sec final">
@@ -520,12 +584,15 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
   </div>
 </section>
 
+<div class="wave" aria-hidden="true" style="transform:scaleY(-1)"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,20 C240,50 480,0 720,25 C960,50 1200,0 1440,25 L1440,60 L0,60 Z" style="fill:var(--ink)"/></svg></div>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
         <a href="#inicio" class="brand"><span class="mark">E</span><span>Erivan<small>ESTACIONAMENTO</small></span></a>
         <p>Estacionamento pé na areia em Bertioga desde 2013. Pátio murado, estrutura para a família e a praia logo ali na frente.</p>
+        <div class="foot-hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>Todos os dias · 08h–18h</div>
       </div>
       <div class="foot-col">
         <h4>Navegar</h4>
@@ -533,9 +600,9 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
       </div>
       <div class="foot-col">
         <h4>Contato</h4>
-        <a href="https://wa.me/5513997278944" target="_blank" rel="noopener">WhatsApp (13) 99727-8944</a>
-        <a href="https://instagram.com/erivanestacionamento" target="_blank" rel="noopener">@erivanestacionamento</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Tom%C3%A9+de+Souza,+3489,+Bertioga+SP" target="_blank" rel="noopener">Av. Tomé de Souza, 3489</a>
+        <a class="foot-link" href="https://wa.me/5513997278944" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2z"/></svg>(13) 99727-8944</a>
+        <a class="foot-link" href="https://instagram.com/erivanestacionamento" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>@erivanestacionamento</a>
+        <a class="foot-link" href="https://www.google.com/maps/search/?api=1&query=Av.+Tom%C3%A9+de+Souza,+3489,+Bertioga+SP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Tomé de Souza, 3489</a>
       </div>
     </div>
     <div class="foot-bot">
@@ -591,16 +658,34 @@ footer{background:var(--ink);color:var(--sand-2);padding:3.4rem 0 2rem}
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* header solid + scrollspy */
+/* header solid + scrollspy + progresso de scroll */
 const hdr = document.getElementById('hdr');
 const links = [...document.querySelectorAll('.navlinks a')];
 const secs = links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const scrollFill = document.getElementById('scrollFill');
+const railLinks = [...document.querySelectorAll('.rail a')];
 addEventListener('scroll', ()=>{
   hdr.classList.toggle('solid', scrollY>40);
   let cur = secs[0]?.id;
   for(const s of secs){ if(scrollY >= s.offsetTop-160) cur = s.id; }
   links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+  railLinks.forEach(a=>a.classList.toggle('active', a.dataset.id===cur));
+  if(scrollFill){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    scrollFill.style.width = (max>0 ? Math.min(100,Math.max(0,scrollY/max*100)) : 0)+'%';
+  }
 }, {passive:true});
+
+/* glow interativo nos cards (spotlight que segue o cursor) */
+if(!reduce && matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.svc, .price').forEach(card=>{
+    card.addEventListener('pointermove', e=>{
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
+    });
+  });
+}
 
 /* mobile menu */
 const mmenu=document.getElementById('mmenu');
@@ -653,6 +738,22 @@ const io=new IntersectionObserver((es)=>{
   });
 },{threshold:.16});
 document.querySelectorAll('.reveal, [data-count]').forEach(el=>io.observe(el.closest('.reveal')||el));
+
+/* parallax sutil nas fotos ao scrollar */
+if(!reduce){
+  const parallaxEls=[...document.querySelectorAll('.about-photo .ph, .gal-item, .svc-img')];
+  let ticking=false;
+  function updateParallax(){
+    parallaxEls.forEach(el=>{
+      const r=el.getBoundingClientRect();
+      const progress=(r.top+r.height/2-innerHeight/2)/innerHeight;
+      el.style.backgroundPositionY=(50+Math.max(-1,Math.min(1,progress))*28)+'%';
+    });
+    ticking=false;
+  }
+  addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(updateParallax); ticking=true; } }, {passive:true});
+  updateParallax();
+}
 
 /* lightbox */
 const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
