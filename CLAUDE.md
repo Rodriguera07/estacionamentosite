@@ -11,7 +11,7 @@ assets/             imagens, vídeo, favicon
 
 O `index.html` é dividido por comentários de seção em caixa alta (`HEADER`, `HERO`, `TRUST`, `SOBRE`, `SERVIÇOS`, `PREÇOS`, `GALERIA`, `VISTA AÉREA`, `LOCALIZAÇÃO`, `CTA FINAL`, `FOOTER`). Ao adicionar uma seção, siga o mesmo padrão de comentário e registre-a na navegação do header, no menu mobile e no rodapé. Não existe seção de FAQ hoje — não crie uma sem pedido explícito e fatos reais para preenchê-la.
 
-`styles.css` e `script.js` na raiz são arquivos órfãos (não referenciados pelo `index.html`). Não edite-os esperando efeito no site; confirme com o usuário antes de removê-los.
+Arquivos fora de `index.html`, `assets/`, `vercel.json` e `.vercelignore` não fazem parte do site publicado — o `.vercelignore` exclui explicitamente tudo que não é conteúdo do site (docs internas, pastas de skills) do deploy na Vercel. Se criar um arquivo novo na raiz que não deva ser público, adicione-o ao `.vercelignore`.
 
 ---
 
